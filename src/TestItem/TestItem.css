@@ -1,0 +1,156 @@
+* {
+  font-family: Arimo;
+  box-sizing: border-box;
+  margin: 0;
+}
+
+button {
+  font-size: inherit;
+
+  border: none;
+  background: none;
+
+  cursor: pointer;
+}
+
+.test-item {
+  --test-item-border-radius: 20px;
+
+  text-align: center;
+
+  border-radius: var(--test-item-border-radius);
+  box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
+
+  width: 500px;
+
+  margin: 0 auto;
+  padding: 20px;
+
+  transform: translateY(45%);
+}
+
+.test-item__question {
+  margin-bottom: 20px;
+}
+
+.test-item__answers {
+  --answers-gap: 20px;
+
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--answers-gap);
+
+  list-style-type: none;
+
+  padding: 0;
+  margin-bottom: 20px;
+}
+
+.test-item__answer {
+  display: flex;
+  flex-basis: calc(50% - var(--answers-gap) / 2);
+
+  height: 55px;
+}
+
+.test-item__answer button {
+  background-color: rgb(240, 240, 240);
+
+  flex-grow: 1;
+  align-self: stretch;
+
+  padding: 10px;
+
+  border-radius: var(--test-item-border-radius);
+}
+
+.test-item__answer button:hover {
+  background-color: rgb(234, 234, 234);
+}
+
+.test-item__answer.chosen button {
+  color: white;
+  background-color: rgb(104, 211, 253);
+
+  animation: pulsation-small 0.3s ease 0s 1 normal forwards;
+}
+
+.test-item__answer.correct button {
+  animation: pulsation-big 0.6s ease 0s 1 normal forwards;
+}
+
+.test-item__answer.incorrect button {
+  animation: pulsation-big-twitching 0.6s ease 0s 1 normal forwards;
+}
+
+.test-item__answer.inactive button:hover {
+  cursor: default;
+  background-color: rgb(240, 240, 240);
+}
+
+.test-item__send-button {
+  font-size: 18px;
+  color: white;
+
+  background-color: rgb(104, 211, 253);
+
+  padding: 15px;
+
+  border-radius: var(--test-item-border-radius);
+}
+
+.test-item__send-button.animation-pulsation-small {
+  animation: pulsation-small 0.3s ease 0s 1 normal forwards;
+}
+
+@keyframes pulsation-small {
+  0% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(0.9);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes pulsation-big {
+  0% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(0.9);
+  }
+
+  75% {
+    transform: scale(1.12);
+  }
+
+  100% {
+    transform: scale(1);
+    background: rgb(104, 253, 109);
+  }
+}
+
+@keyframes pulsation-big-twitching {
+  0% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(0.9);
+  }
+
+  75% {
+    transform: scale(1.12);
+  }
+
+  100% {
+    transform: scale(1);
+    background: rgb(253, 104, 104);
+  }
+}
